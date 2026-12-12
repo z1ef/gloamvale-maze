@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gloamvale — a lantern maze</title>
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<div id="stage">
+  <header id="topbar">
+    <div id="brand"><span id="brandMark"></span><div><h1>GLOAMVALE</h1><p>a lantern maze in five descents</p></div></div>
+    <div id="hud">
+      <div class="hudCell"><span class="hudLabel">DESCENT</span><span class="hudValue" id="hudLevel">1 / 5</span></div>
+      <div class="hudCell"><span class="hudLabel">TIME</span><span class="hudValue" id="hudTime">0:00.0</span></div>
+      <div class="hudCell"><span class="hudLabel">STEPS</span><span class="hudValue" id="hudSteps">0</span></div>
+      <div class="hudCell"><span class="hudLabel">SCORE</span><span class="hudValue" id="hudScore">0</span></div>
+      <div class="hudCell wide"><span class="hudLabel">LANTERN OIL</span><span class="meter"><span id="oilFill"></span></span></div>
+      <div class="hudCell"><span class="hudLabel">KEYS · GEMS</span><span class="hudValue" id="hudKeys">0</span></div>
+      <div class="hudCell"><span class="hudLabel">PULSES</span><span class="hudValue" id="hudPulses">3</span></div>
+    </div>
+  </header>
+  <main id="playfield">
+    <section id="boardWrap">
+      <canvas id="board" width="780" height="368"></canvas>
+      <div id="banner" class="hidden">
+        <div id="bannerCard">
+          <h2 id="bannerTitle">GLOAMVALE</h2>
+          <p id="bannerText"></p>
+          <div id="bannerStats"></div>
+          <button id="bannerButton" type="button">Begin the descent</button>
+          <p id="bannerHint">WASD or arrow keys to walk · Space for a compass pulse · R restarts the descent</p>
+        </div>
+      </div>
+    </section>
+    <aside id="sidePanel">
+      <div class="panelCard">
+        <h3>Survey map <span id="mapPct">0% charted</span></h3>
+        <canvas id="minimap" width="300" height="196"></canvas>
+        <p class="panelNote">The map charts itself as you walk. A compass pulse sketches the true path for a breath.</p>
+      </div>
+      <div class="panelCard">
+        <h3>Field notes</h3>
+        <ul id="legend">
+          <li><i class="sw exit"></i>Vale Gate — the way out</li>
+          <li><i class="sw key"></i>Brass key — opens one gate</li>
+          <li><i class="sw gate"></i>Iron gate — locked fast</li>
+          <li><i class="sw oil"></i>Oil flask — feeds the lantern</li>
+          <li><i class="sw gem"></i>Gloam gem — +150, worth the detour</li>
+          <li><i class="sw thorn"></i>Thorn snare — costs oil and time</li>
+        </ul>
+      </div>
+      <div class="panelCard" id="padCard">
+        <h3>Walk</h3>
+        <div id="pad">
+          <button type="button" data-dir="up" class="padBtn up">▲</button>
+          <button type="button" data-dir="left" class="padBtn left">◀</button>
+          <button type="button" id="pulseBtn">Pulse</button>
+          <button type="button" data-dir="right" class="padBtn right">▶</button>
+          <button type="button" data-dir="down" class="padBtn down">▼</button>
+        </div>
+        <div id="runButtons">
+          <button type="button" id="restartBtn">Restart descent</button>
+          <button type="button" id="newRunBtn">New run</button>
+        </div>
+      </div>
+    </aside>
+  </main>
+  <footer id="statusbar"><span id="statusText">Find the Vale Gate before your lantern dies.</span><span id="parText"></span></footer>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
